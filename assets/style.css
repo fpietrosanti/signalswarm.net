@@ -1,0 +1,22 @@
+:root{--ink:#0b1220;--deep:#0f1b33;--accent:#2fb6a5;--muted:#6b7a90;--line:#e3e8ef}
+body{font-family:"Inter",system-ui,sans-serif;color:var(--ink);background:#fff}
+html[lang=ar] body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
+.navbar{background:rgba(11,18,32,.92);backdrop-filter:blur(8px)}
+.brand-mark{font-weight:700;letter-spacing:.08em;color:#fff}
+.brand-mark span{color:var(--accent)}
+.hero{background:radial-gradient(1200px 500px at 80% -10%,#1d3a5f 0,transparent 60%),var(--ink);color:#fff;padding:9rem 0 6rem}
+.hero .lead{color:#b9c4d4;max-width:640px}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;color:var(--accent);font-weight:600}
+html[lang=ar] .eyebrow{letter-spacing:0}
+section{padding:5rem 0}
+.card-s{border:1px solid var(--line);border-radius:.5rem;padding:1.75rem;height:100%;transition:border-color .2s}
+.card-s:hover{border-color:var(--accent)}
+.num{font-family:ui-monospace,monospace;color:var(--accent);font-size:.85rem}
+.bg-soft{background:#f5f7fa}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:2rem;padding:.4rem 1rem;margin:.25rem;font-size:.92rem;background:#fff}
+.btn-accent{background:var(--accent);color:#06221f;font-weight:600;border:0}
+.btn-accent:hover{background:#27a090;color:#fff}
+.dark{background:var(--deep);color:#fff}
+.dark .text-muted-l{color:#9fb0c6}
+footer{background:var(--ink);color:#8796ab;font-size:.88rem;padding:2.5rem 0}
+footer a{color:#b9c4d4;text-decoration:none}
