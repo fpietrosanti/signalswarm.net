@@ -52,3 +52,6 @@ footer{background:#050a14;color:#6f7f97;font-size:.86rem;padding:2.5rem 0;border
 footer a{color:#a9b7cc;text-decoration:none}
 @media (max-width:767px){.hero{padding:7.5rem 0 4.5rem}.hero-art{width:80vw;top:auto;bottom:-10%;opacity:.1}section{padding:4rem 0}#contact .btn{width:100%;margin-inline:0!important}}
 @media print{.navbar{position:static!important}.hero{padding:4rem 0}.hero-art{animation:none}section{padding:3rem 0;break-inside:avoid}}
+.metrics{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.metrics span{font-family:ui-monospace,SFMono-Regular,monospace;font-size:.8rem;color:var(--accent);border:1px solid rgba(47,211,189,.25);background:rgba(47,211,189,.05);padding:.4rem .8rem;border-radius:.4rem}
+#alpha .card-s{padding:1.5rem}
