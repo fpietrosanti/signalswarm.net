@@ -5,6 +5,7 @@ Usage: python3 scripts/build.py   (run from the repository root)
 Edit the texts in EN / AR below; structure and graphics are shared.
 """
 from html import escape
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -218,6 +219,55 @@ AR = dict(
  back_top="العودة إلى الأعلى",
 )
 
+
+# ------------------------------------------------------------ contact form --
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from form_texts import OPTS, F, ENDPOINT
+
+def lead_form(lang):
+    e = escape; f = F[lang]; i = 1 if lang == "en" else 2
+    opt = lambda k: "".join(f'<option value="{v}">{o[i]}</option>' for o in OPTS[k] for v in [o[0]])
+    def sel(k, req=True):
+        r = " required" if req else ""
+        star = "" if req else f' <small>({f["optional"]})</small>'
+        return f'<div class="fld"><label for="f-{k}">{f[k]}{star}</label><select id="f-{k}" name="{k}"{r}><option value="">{f["choose"]}</option>{opt(k)}</select></div>'
+    def txt(k, typ="text", req=True, ac="", ph=""):
+        r = " required" if req else ""
+        star = "" if req else f' <small>({f["optional"]})</small>'
+        a = f' autocomplete="{ac}"' if ac else ""
+        pl = f' placeholder="{e(ph)}"' if ph else ""
+        d = ' dir="ltr"' if typ in ("email", "url") else ""
+        return f'<div class="fld"><label for="f-{k}">{f[k]}{star}</label><input id="f-{k}" name="{k}" type="{typ}"{r}{a}{pl}{d} maxlength="160"></div>'
+    def chips(k):
+        c = "".join(f'<label class="chip"><input type="checkbox" name="{k}" value="{o[0]}"><span>{o[i]}</span></label>' for o in OPTS[k])
+        return f'<fieldset class="fld"><legend>{f[k]} <small>({f["multi"]})</small></legend><div class="chips">{c}</div></fieldset>'
+    def radios(k):
+        c = "".join(f'<label class="chip"><input type="radio" name="{k}" value="{o[0]}" required><span>{o[i]}</span></label>' for o in OPTS[k])
+        return f'<fieldset class="fld"><legend>{f[k]}</legend><div class="chips">{c}</div></fieldset>'
+    st = f["steps"]
+    prog = "".join(f'<li data-s="{n}"><span dir="ltr">{n+1}</span><em>{t}</em></li>' for n, t in enumerate(st))
+    s1 = txt("name", ac="name") + txt("email", "email", ac="email") + txt("company", ac="organization") + txt("role", req=False, ac="organization-title") + txt("country", ac="country-name") + txt("website", "url", req=False, ac="url", ph="https://")
+    s2 = sel("org_type") + sel("aum") + radios("regulated") + txt("regulator", req=False, ph=f["ph_regulator"]) + sel("decision_role") + sel("budget") + sel("timeline")
+    s3 = chips("services") + chips("assets") + txt("markets", req=False, ph=f["ph_markets"]) + sel("strategy_style", False) + sel("horizon", False) + \
+         f'<div class="fld full"><label for="f-message">{f["message"]} <small>({f["optional"]})</small></label><textarea id="f-message" name="message" rows="4" maxlength="3000" placeholder="{e(f["ph_message"])}"></textarea></div>'
+    s4 = sel("history_years", False) + sel("trades", False) + sel("data_format", False) + chips("delivery") + chips("infrastructure") + chips("security") + \
+         f'<label class="check full"><input type="checkbox" name="professional" required><span>{f["professional"]}</span></label>' + \
+         f'<label class="check full"><input type="checkbox" name="consent" required><span>{f["consent"]}</span></label>'
+    steps = "".join(f'<fieldset class="step" data-step="{n}"{"" if n == 0 else " hidden"}><legend class="visually-hidden">{st[n]}</legend><div class="grid">{b}</div></fieldset>' for n, b in enumerate([s1, s2, s3, s4]))
+    msgs = json.dumps({k: f[k] for k in ("next", "back", "submit", "sending", "required", "step_of")}, ensure_ascii=False)
+    return f"""<form id="lead" class="lead-form" novalidate data-endpoint="{ENDPOINT}" data-lang="{lang}">
+<ol class="lf-prog">{prog}</ol>
+<p class="lf-count" aria-live="polite"></p>
+<div class="hpf" aria-hidden="true"><label>{f["hp"]}<input name="hp" tabindex="-1" autocomplete="off"></label></div>
+{steps}
+<p class="lf-err" role="alert" hidden></p>
+<div class="lf-nav"><button type="button" class="btn btn-outline-dark lf-back" hidden>{f["back"]}</button><button type="button" class="btn btn-accent lf-next">{f["next"]}</button><button type="submit" class="btn btn-accent lf-send" hidden>{f["submit"]}</button></div>
+</form>
+<div class="lead-ok" hidden><svg viewBox="0 0 48 48" class="ico" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M15 25l6 6 12-14" class="ac"/></svg><h3>{f["ok_h"]}</h3><p>{f["ok_p"]} <b class="lf-ref" dir="ltr"></b></p></div>
+<p class="lf-fail" hidden>{f["err"]} <a href="mailto:info@signalswarm.net" dir="ltr">info@signalswarm.net</a>.</p>
+<script>window.LF_T={msgs}</script>"""
+
 # -------------------------------------------------------------- template ---
 def page(t):
     up = "../" if t["path"] else ""
@@ -366,20 +416,20 @@ def page(t):
 <section id="contact" class="bg-soft">
  <div class="container">
   <div class="row g-5">
-   <div class="col-lg-6">
+   <div class="col-lg-4">
     <p class="eyebrow">{t["ct_eye"]}</p>
     <h2 class="fw-bold mb-3">{t["ct_h"]}</h2>
     <p class="text-secondary">{t["ct_p"]}</p>
-    <div class="topics">{topics}</div>
-    <a href="mailto:info@signalswarm.net" class="btn btn-accent btn-lg px-4 mt-3" dir="ltr">info@signalswarm.net</a>
-    <a href="https://www.linkedin.com/company/110666025/" class="btn btn-outline-dark btn-lg px-4 mt-3 ms-sm-2" target="_blank" rel="noopener">LinkedIn</a>
+    <div class="company mt-4">
+     <img src="{up}assets/logo.svg" alt="" width="40" height="40" class="mb-3">
+     <h6 class="fw-semibold">{t["company"]}</h6>
+     <p class="text-secondary mb-1">{t["address"]}</p>
+     <p class="text-secondary small">{t["licence"]}</p>
+     <a href="mailto:info@signalswarm.net" class="d-block mb-1" dir="ltr">info@signalswarm.net</a>
+     <a href="https://www.linkedin.com/company/110666025/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
    </div>
-   <div class="col-lg-6"><div class="company">
-    <img src="{up}assets/logo.svg" alt="" width="40" height="40" class="mb-3">
-    <h6 class="fw-semibold">{t["company"]}</h6>
-    <p class="text-secondary mb-1">{t["address"]}</p>
-    <p class="text-secondary small mb-0">{t["licence"]}</p>
-   </div></div>
+   <div class="col-lg-8">{lead_form(t["lang"])}</div>
   </div>
  </div>
 </section>
@@ -394,6 +444,7 @@ def page(t):
  </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{up}assets/lead.js" defer></script>
 <script>document.getElementById('y').textContent=new Date().getFullYear();document.querySelectorAll('#nav .nav-link').forEach(a=>a.addEventListener('click',()=>{{const c=document.getElementById('nav');if(c.classList.contains('show'))bootstrap.Collapse.getOrCreateInstance(c).hide()}}))</script>
 </body>
 </html>

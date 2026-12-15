@@ -128,3 +128,50 @@ html[dir=rtl] .proc-step:not(:last-child)::after{transform:translateY(-50%) rota
 @media (max-width:575px){.stats{grid-template-columns:1fr 1fr}.proc{grid-template-columns:1fr}.offer{padding:1.6rem}}
 
 .hero-art{opacity:.07;inset-inline-end:auto;inset-inline-start:-8%;top:auto;bottom:-18%;width:min(40vw,480px)}
+/* ---- contact form (issue #4) ---- */
+.lead-form,.lead-ok{background:linear-gradient(170deg,var(--panel),var(--deep) 70%);border:1px solid var(--line);border-radius:1.2rem;padding:2rem;box-shadow:0 30px 70px -40px rgba(47,211,189,.45)}
+.lf-prog{list-style:none;padding:0;margin:0 0 .4rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.lf-prog li{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--muted);padding-bottom:.7rem;border-bottom:3px solid var(--line);transition:border-color .2s,color .2s}
+.lf-prog li span{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);font-weight:700;font-size:.78rem}
+.lf-prog li em{font-style:normal;line-height:1.2}
+.lf-prog li.on{color:#fff;border-color:var(--accent)}
+.lf-prog li.on span,.lf-prog li.done span{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--ink);border:0}
+.lf-prog li.done{border-color:rgba(47,211,189,.4)}
+.lf-count{font-size:.78rem;color:var(--muted);margin:0 0 1.2rem}
+.lead-form .step{border:0;padding:0;margin:0;min-width:0}
+.lead-form .grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.2rem}
+.lead-form fieldset.fld,.lead-form .full{grid-column:1/-1}
+.fld{display:flex;flex-direction:column;gap:.35rem;min-width:0;border:0;padding:0;margin:0}
+.fld label,.fld legend{font-size:.85rem;color:#c4cfdf;font-weight:600;margin:0;float:none;width:auto;padding:0}
+.fld small{color:var(--muted);font-weight:400}
+.fld input,.fld select,.fld textarea{width:100%;background:#0a1324;color:#eef3fa;border:1px solid rgba(255,255,255,.12);border-radius:.6rem;padding:.7rem .85rem;font:inherit;font-size:.95rem;transition:border-color .15s,box-shadow .15s}
+.fld select{appearance:none;background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238a9ab3' stroke-width='2'%3e%3cpath d='M3 6l5 5 5-5'/%3e%3c/svg%3e");background-repeat:no-repeat;background-position:right .8rem center;background-size:14px;padding-inline-end:2.2rem}
+html[dir=rtl] .fld select{background-position:left .8rem center}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 .2rem rgba(47,211,189,.18)}
+.fld input::placeholder,.fld textarea::placeholder{color:#55657d}
+.fld.bad input,.fld.bad select,.fld.bad textarea{border-color:#ff6b7d}
+.fld.bad legend,.fld.bad label,.check.bad span{color:#ff97a4}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{position:relative;cursor:pointer;margin:0}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;padding:.5rem .95rem;border-radius:2rem;border:1px solid rgba(255,255,255,.14);background:#0a1324;color:#c4cfdf;font-size:.88rem;transition:all .15s;user-select:none}
+.chip:hover span{border-color:rgba(47,211,189,.5)}
+.chip input:checked+span{background:rgba(47,211,189,.14);border-color:var(--accent);color:#fff;box-shadow:inset 0 0 0 1px var(--accent)}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.check{display:flex;gap:.7rem;align-items:flex-start;font-size:.86rem;color:#c4cfdf;cursor:pointer;margin:0}
+.check input{flex:none;width:1.15rem;height:1.15rem;margin-top:.15rem;accent-color:#2fd3bd}
+.hpf{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
+.lf-err{color:#ff97a4;font-size:.88rem;margin:1rem 0 0}
+.lf-nav{display:flex;gap:.8rem;justify-content:flex-end;margin-top:1.6rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.lf-nav .btn{padding:.65rem 1.6rem}
+.lf-back{margin-inline-end:auto}
+.lead-ok{text-align:center;padding:3rem 2rem}
+.lead-ok .ico{width:64px;height:64px;margin-bottom:1rem}
+.lead-ok h3{color:#fff;font-weight:700}
+.lead-ok p{color:#c4cfdf}
+.lead-ok b{color:var(--accent);font-family:ui-monospace,monospace}
+.lf-fail{color:#ff97a4;margin-top:1rem}
+#contact .company a{color:var(--accent);text-decoration:none}
+#contact .col-lg-6:last-child{padding:0 calc(var(--bs-gutter-x)*.5)}
+@media (max-width:767px){.lead-form{padding:1.3rem}.lead-form .grid{grid-template-columns:1fr}.lf-prog li em{display:none}.lf-prog li{justify-content:center}.lf-nav .btn{flex:1}.lf-back{margin:0}}
+#contact .company{height:auto}
