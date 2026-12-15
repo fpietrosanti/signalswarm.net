@@ -107,7 +107,7 @@ def score(l):
     add("work_email", -5 if dom in FREEMAIL else 5)
     if l["website"]: add("website", 2)
     total = max(0, min(100, sum(p for _, p in parts)))
-    tier = "A" if total >= 65 else "B" if total >= 40 else "C"
+    tier = "A" if total >= 75 else "B" if total >= 45 else "C"
     return total, tier, parts
 
 
